@@ -67,11 +67,18 @@ ul {
     letter-spacing: 0.5px;
     text-transform: uppercase;
     transition: 0.3s ease;
+    border: none;
+    cursor: pointer;
 }
 
 .btn:hover {
     background-color: #e86f47;
     transform: translateY(-2px);
+}
+
+.btn-success {
+    background-color: var(--turquesa);
+    color: var(--blanco);
 }
 
 .section-title {
@@ -94,12 +101,15 @@ ul {
    HEADER / NAV
 ========================= */
 .site-header {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    z-index: 100;
-    padding: 28px 0;
+    z-index: 1000;
+    padding: 18px 0;
+    background-color: rgba(0, 51, 102, 0.92);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
 .navbar {
@@ -113,6 +123,12 @@ ul {
     font-size: 1.8rem;
     font-style: italic;
     font-weight: bold;
+}
+
+.nav-contenedor {
+    display: flex;
+    align-items: center;
+    gap: 22px;
 }
 
 .menu {
@@ -130,6 +146,126 @@ ul {
     color: var(--turquesa);
 }
 
+.carrito-wrapper {
+    position: relative;
+}
+
+.carrito {
+    color: var(--blanco);
+    font-size: 1.1rem;
+    font-weight: bold;
+    background-color: rgba(255, 255, 255, 0.12);
+    padding: 10px 16px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.carrito-count {
+    background-color: var(--coral);
+    color: var(--blanco);
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+}
+
+.carrito-dropdown {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 360px;
+    background-color: var(--blanco);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    padding: 18px;
+    display: none;
+    z-index: 1100;
+}
+
+.carrito-dropdown.activo {
+    display: block;
+}
+
+.carrito-dropdown h4 {
+    color: var(--azul);
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+#carrito-vacio {
+    color: #555;
+    font-size: 0.98rem;
+}
+
+#lista-carrito {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.item-carrito {
+    display: grid;
+    grid-template-columns: 70px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.item-carrito img {
+    width: 70px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.item-carrito-info h5 {
+    font-size: 1rem;
+    color: var(--azul);
+    margin-bottom: 4px;
+}
+
+.item-carrito-info p {
+    font-size: 0.9rem;
+    color: #444;
+}
+
+.item-carrito-acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.item-carrito-acciones span {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #222;
+}
+
+.eliminar {
+    color: red;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#total-carrito {
+    margin-top: 16px;
+    text-align: right;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--azul);
+}
+
 /* =========================
    HERO
 ========================= */
@@ -143,6 +279,7 @@ ul {
     text-align: center;
     color: var(--blanco);
     position: relative;
+    padding-top: 90px;
 }
 
 .hero-content {
@@ -244,12 +381,13 @@ ul {
     position: relative;
     overflow: hidden;
     box-shadow: var(--sombra);
-    height: 260px;
+    min-height: 420px;
+    background-color: var(--blanco);
 }
 
 .destino-card img {
     width: 100%;
-    height: 100%;
+    height: 260px;
     object-fit: cover;
     transition: 0.4s ease;
 }
@@ -260,7 +398,10 @@ ul {
 
 .destino-card .overlay {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 260px;
     background: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.25));
     display: flex;
     align-items: center;
@@ -271,6 +412,25 @@ ul {
     color: var(--blanco);
     font-size: 2rem;
     font-weight: 300;
+}
+
+.destino-info {
+    padding: 24px 20px 28px;
+    text-align: center;
+    background-color: var(--blanco);
+}
+
+.destino-info h5 {
+    font-size: 1.35rem;
+    color: var(--azul);
+    margin-bottom: 10px;
+}
+
+.destino-info p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 18px;
 }
 
 /* =========================
@@ -537,18 +697,24 @@ ul {
     .menu {
         gap: 20px;
     }
+
+    .nav-contenedor {
+        gap: 14px;
+    }
 }
 
 @media (max-width: 768px) {
     .site-header {
-        position: static;
-        background-color: var(--azul);
-        padding: 18px 0;
+        padding: 16px 0;
     }
 
     .navbar {
         flex-direction: column;
         gap: 18px;
+    }
+
+    .nav-contenedor {
+        flex-direction: column;
     }
 
     .menu {
@@ -590,5 +756,11 @@ ul {
 
     .content-box {
         padding: 30px;
+    }
+
+    .carrito-dropdown {
+        width: 320px;
+        right: 50%;
+        transform: translateX(50%);
     }
 }
